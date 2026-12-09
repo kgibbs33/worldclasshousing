@@ -245,3 +245,37 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
 @media(max-width:560px){
   .footer-grid{grid-template-columns:1fr}
 }
+
+/* Effects: pinned hero scenes (black and gold) + touchable property images. Transforms and opacity only. */
+.hero-main.wch-stage{isolation:isolate}
+.wch-scenes{position:absolute;inset:0;z-index:-1;display:none}
+.wch-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.07);transition:opacity 1.8s ease,transform 6s ease;will-change:opacity,transform}
+.wch-slide~.wch-slide{display:none}
+.wch-meter{display:none}
+html.wch-js .wch-track{height:300vh}
+html.wch-js .hero-main.wch-stage{position:sticky;top:0;height:100svh;min-height:0;display:grid;place-items:center}
+html.wch-js .wch-scenes{display:block}
+html.wch-js .wch-stage>.wch-slide,html.wch-js .wch-slide~.wch-slide{display:block;grid-area:1/1;opacity:0;transform:translateY(22px);transition:opacity 1.5s ease,transform 1.5s ease;pointer-events:none;visibility:hidden}
+html.wch-js .wch-stage>.wch-slide.is-on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.wch-h{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin:1.6rem 0 1.4rem}
+html.wch-js .wch-meter{display:block;position:absolute;left:50%;bottom:2.2rem;width:120px;height:1px;margin-left:-60px;background:rgba(242,181,10,.28);overflow:hidden}
+.wch-meter i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);will-change:transform}
+.wch-stage[data-scene="1"] .wch-bg:nth-child(1),.wch-stage[data-scene="2"] .wch-bg:nth-child(2){opacity:1;transform:none}
+.wch-stage[data-scene="1"] .wch-bg:nth-child(2){opacity:0}
+.wch-stage[data-scene="2"] .wch-bg:nth-child(1){opacity:0}
+.prop-card .fx-img{position:relative;overflow:hidden;transform:perspective(800px);transition:transform .3s ease;will-change:transform;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.prop-card .fx-img.fx-live{transition:transform .08s linear}
+.prop-card .fx-img:active{transform:perspective(800px) scale(.985)}
+.fx-glow{position:absolute;left:0;top:0;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;background:radial-gradient(circle,rgba(242,181,10,.38),rgba(242,181,10,0) 68%);opacity:0;transition:opacity .3s ease;pointer-events:none;will-change:transform,opacity}
+.fx-img.fx-hot .fx-glow{opacity:1}
+.fx-ripple{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(242,181,10,.55);pointer-events:none;animation:fx-rip .8s ease-out forwards}
+@keyframes fx-rip{from{transform:translate3d(var(--x),var(--y),0) scale(0);opacity:.75}to{transform:translate3d(var(--x),var(--y),0) scale(16);opacity:0}}
+@media(max-width:900px){html.wch-js .wch-track{height:260vh}}
+@media (prefers-reduced-motion:reduce){
+ html.wch-js .wch-track{height:auto}
+ html.wch-js .hero-main.wch-stage{position:relative;height:auto;min-height:85vh;display:flex}
+ html.wch-js .wch-scenes,html.wch-js .wch-meter{display:none}
+ html.wch-js .wch-slide~.wch-slide{display:none}
+ .prop-card .fx-img,.prop-card .fx-img:active{transform:none!important;transition:none}
+ .fx-glow,.fx-ripple{display:none}
+}
